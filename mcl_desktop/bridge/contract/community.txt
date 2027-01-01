@@ -1,0 +1,9 @@
+# A contribution is a file on this computer. Here it has an id that `table` gives; its path is never asked nor told.
+table
+prepare    ids=ids:12   author?=text:200   keep?=text:400
+write      ids=ids:12   plan=sha   author?=text:200   keep?=text:400
+look       file=id
+decide     file=id   piece=id   seen=sha   choice=one:accept|changes|reject   who=text:80   reason=text:600
+entry      file=id
+bring      file=id   plan=sha
+withdraw   file=id   batch=text:120

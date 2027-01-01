@@ -1,0 +1,110 @@
+/* Comunidad: a table with two sides. The card of the library is the page: ivory paper in both themes, with its mark, its rule and its stamp.
+   Every rule starts with .community */
+.community { --on-paper: light-dark(var(--ink), var(--bg)); --hole: var(--bg) }
+.community .mesa { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr) 21rem; gap: 2rem; align-items: start }
+.community .mesa h2:focus { outline: none }
+.community .middle { min-width: 0; max-width: 54rem; display: grid; gap: 1.25rem; align-content: start }
+.community .middle[aria-busy="true"] { opacity: .55 }
+.community .side-a { display: grid; gap: .75rem; align-content: start }
+.community .side-a h2, .community .slip h2 { margin: 0 }
+.community .dots { display: grid; gap: .3rem }
+.community .dots .link { white-space: nowrap }
+
+/* The files on the table */
+.community .tray { display: grid; gap: .35rem }
+.community .tray button { display: flex; gap: .85rem; align-items: center; width: 100%; text-align: left; border-color: transparent; padding: .6rem .7rem }
+.community .tray button[aria-current] { background: var(--raised); border-color: var(--edge) }
+.community .tray .who { display: grid; min-width: 0; overflow-wrap: anywhere; line-height: 1.4 }
+.community .tray strong { font-weight: 600 }
+.community .envelope { flex: none; fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linejoin: round }
+.community [aria-current] .envelope { stroke: var(--ink) }
+.community .envelope .tear { stroke: var(--red); stroke-width: 2 }
+
+/* The card */
+.community .cover p { max-width: 46rem }
+.community .cover h2 { font: 400 1.4rem/1.25 var(--display); margin: 0 0 .15rem; overflow-wrap: anywhere }
+.community summary { cursor: pointer; color: var(--blue); padding: .2rem 0 }
+.community .reading { display: grid; gap: 1.5rem }
+.community .stops, .community .notes { display: grid; gap: .3rem; border-left: 3px solid var(--amber); padding-left: 1rem }
+.community .stops { border-color: var(--red) }
+.community .stops h2, .community .notes h2 { margin: 0 }
+.community .paper { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); background: var(--paper); color: var(--ink); border-radius: 3px; padding: 1.75rem 1.75rem 3rem 1.25rem; box-shadow: 0 18px 34px -24px #0a1013cc }
+.community .paper::after { content: ""; position: absolute; left: 50%; bottom: 1rem; width: 15px; height: 15px; margin-left: -8px; border-radius: 50%; background: var(--hole); box-shadow: inset 0 2px 2px #0a101366 }
+.community .mark { display: grid; align-content: start; gap: .1rem; font: .8125rem/1.5 var(--mono); color: var(--soft); padding: .55rem .9rem 0 0; border-right: 1px solid var(--red); overflow-wrap: anywhere }
+.community .written { padding-left: 1.25rem; min-width: 0; display: grid; gap: .9rem }
+.community .paper h3 { font: 400 1.65rem/1.2 var(--display); margin: 0; overflow-wrap: anywhere }
+.community .paper:has(.stamp) h3 { padding-right: 11rem; min-height: 4.1rem }        /* the stamp never covers what was read */
+.community .paper blockquote { font-size: 1.0625rem }
+.community .paper .facts { border-top: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper)); padding-top: .9rem; gap: .3rem 1.25rem; font-size: .9375rem }
+.community .paper .facts dd { min-width: 0; overflow-wrap: anywhere }
+.community .held { font-style: normal; background: var(--ink); color: var(--paper); padding: 0 .4rem; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.community .stamp { position: absolute; right: 1.5rem; top: 1.35rem; rotate: -5deg; color: var(--c); border: 2px solid; border-radius: 4px; outline: 1px solid; outline-offset: 2px; padding: .15rem .8rem .3rem; text-align: center; font: 400 1.35rem/1.25 var(--display); max-width: 11rem }
+.community .stamp span { display: block; font: .75rem/1.3 var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.community .stamp[data-old] { opacity: .75; border-style: dashed; outline: none }
+@media (prefers-reduced-motion: no-preference) { .community .stamp { animation: community-stamp .18s ease-in } }
+@keyframes community-stamp { from { scale: 1.35; opacity: 0 } }
+
+/* Dividers: one for each card of the file */
+.community .dividers .tabs > [role="tablist"] { margin: 0 0 0 1rem; border: 0; gap: .3rem }
+.community .dividers .tabs [role="tab"] { background: color-mix(in srgb, var(--paper) 55%, var(--wood)); color: var(--on-paper); box-shadow: none; border: 0; border-radius: 6px 6px 0 0; padding: .4rem 1rem; max-width: 20rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.community .dividers .tabs [role="tab"][aria-selected="true"] { background: var(--paper) }
+.community .table { position: relative }                          /* its caption is out of sight, and without this it makes the window longer */
+.community .clash { max-width: 46rem; margin-bottom: .6rem }
+.community .reading td { vertical-align: top; overflow-wrap: anywhere }
+.community .reading .link { margin-top: .5rem }
+
+/* The slip of whoever decides, and the envelope of whoever contributes */
+.community .slip { display: grid; gap: .9rem; align-content: start; background: var(--glass); border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem }
+.community .slip:empty { display: none }
+.community .slip details { display: grid; gap: .8rem }
+.community .slip details[open] summary { margin-bottom: .6rem }
+.community .slip .field + .field { margin-top: .8rem }
+.community .slip textarea { width: 100%; resize: vertical }
+.community .slip input { width: 100% }
+.community .choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem }
+.community .slip blockquote, .community .log blockquote { font: 1rem/1.5 var(--display); border-left: 2px solid var(--rule); padding-left: .8rem; margin-top: .3rem }
+.community .entry { display: grid; gap: .6rem; justify-items: start; border-top: 1px solid var(--rule); padding-top: 1rem }
+.community .entry > div, .community .seal { display: grid; gap: .6rem; justify-items: start }
+.community .result { display: grid; gap: .8rem; border-top: 1px solid var(--rule); padding-top: 1rem }
+.community .result:empty { display: none }
+.community .coming { display: grid; gap: .25rem }
+
+.community .crumb { margin-bottom: var(--s-4) }
+
+/* Choosing what to share */
+.community .pick { display: grid; max-height: 34rem; overflow-y: auto; border-top: 1px solid var(--rule) }
+.community .pick button { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); text-align: left; width: 100%; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .5rem .3rem; overflow-wrap: anywhere }
+.community .pick button::before { content: ""; grid-row: span 2; width: .85rem; height: .85rem; margin-top: .3rem; border: 1.5px solid var(--edge); border-radius: 2px }
+.community .pick [aria-pressed="true"]::before { background: var(--sage); border-color: var(--sage) }
+.community .pick strong { font-weight: 500 }
+.community .pick [aria-pressed="true"] strong { font-weight: 600 }
+.community .pick :focus-visible { outline-offset: -2px }
+.community .finished { display: grid; gap: 1rem; justify-items: start }
+.community .finished h2 { font: 400 1.65rem/1.2 var(--display); margin: 0 }
+.community .finished h3 { font: 600 1rem/1.4 var(--text); margin: .5rem 0 0 }
+.community .finished .envelope { width: 88px; height: 72px; stroke: var(--sage) }
+
+.community .past { display: grid; gap: 1.25rem; max-width: 52rem }
+.community .log { list-style: none; margin: 0; padding: 0 }
+.community .log li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere }
+.community .log time { color: var(--soft); font-size: .875rem; line-height: 1.7 }
+.community .log blockquote { margin: .3rem 0 }
+.community .why-not { display: grid; gap: .5rem }
+
+@media (max-width: 1280px) {
+  .community .mesa { grid-template-columns: 15.5rem minmax(0, 1fr) }
+  .community .slip { grid-column: 2 }
+}
+@media (max-width: 1000px) {
+  .community .paper { grid-template-columns: minmax(0, 1fr); padding-left: 1.25rem }
+  .community .mark { display: none }
+  .community .written { padding: 0 }
+}
+@media (max-width: 760px) {
+  .community .mesa { grid-template-columns: minmax(0, 1fr) }
+  .community .slip { grid-column: 1 }
+  .community .paper .facts, .community .log li { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .community .paper .facts dd { margin-bottom: .5rem }
+  .community .pick { max-height: 16rem }
+}
+@media (forced-colors: active) { .community .paper { border: 1px solid } }

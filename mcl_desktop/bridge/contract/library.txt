@@ -1,0 +1,6 @@
+# Search and card. Owner: explore. `kind` and `version` are filters of the engine; `collection` and `license` are applied to what it gives.
+books   query?=text:256   cursor?=text:2048   match?=one:any|all   kind?=one:skill|mcp_server|plugin|hook|lsp_server|command   version?=one:not_pinned|unknown   collection?=text:64   license?=one:declared|missing
+facets  query?=text:256   match?=one:any|all   kind?=one:skill|mcp_server|plugin|hook|lsp_server|command
+card    id=id
+text    id=id
+change  older=id   newer=id

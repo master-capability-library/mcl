@@ -1,0 +1,21 @@
+/* Ayuda: a page to read, with its parts at the side. Owner: shell. */
+.help { max-width: 68rem; margin: 0 }
+.help .split { display: grid; grid-template-columns: 13rem minmax(0, 42rem); gap: var(--s-6) var(--s-7); align-items: start }
+.help nav { position: sticky; top: var(--s-5); display: grid; gap: .55rem; justify-items: start }
+.help nav button { text-decoration-color: transparent; color: var(--ink) }
+.help nav button:hover { text-decoration-color: currentColor }
+.help .text { display: grid; gap: var(--s-6) }
+.help section { display: grid; gap: var(--s-3); scroll-margin-top: var(--s-5) }
+.help h2 { font-size: 1.5rem; margin: 0; scroll-margin-top: var(--s-5) }
+.help h3 { margin: 0 }
+.help .dots { list-style: disc; padding-left: 1.2rem; display: grid; gap: .3rem }
+.help ol { padding-left: 1.4rem; display: grid; gap: .5rem } .help ol li { padding-left: .3rem } .help ol li::marker { font: 400 var(--t-l) var(--heading); color: var(--soft) }
+.help .facts { grid-template-columns: minmax(6.5rem, 10rem) minmax(0, 1fr); gap: 0 var(--s-5) }
+.help .facts > * { padding: .5rem 0; border-top: 1px solid var(--rule) }
+.help .facts dt { color: var(--ink); font-weight: 600 }
+.help .keys { display: inline-flex; gap: .3rem } .help .keys kbd { font-weight: 400 }
+@media (max-width: 760px) {
+  .help .split { grid-template-columns: minmax(0, 1fr) }
+  .help nav { position: static; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem } .help nav .quiet { flex-basis: 100% }
+  .help nav button { text-decoration-color: currentColor }
+}

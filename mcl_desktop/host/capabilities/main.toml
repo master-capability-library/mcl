@@ -1,0 +1,6 @@
+# Everything that the page may do with the host. No plugin, no window control, no file, shell, network or remote origin.
+identifier = "main"
+description = "The only command of the MCL window: a question of mcl_desktop/bridge/contract"
+local = true
+windows = ["main"]
+permissions = ["allow-ask"]

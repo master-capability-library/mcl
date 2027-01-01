@@ -1,0 +1,19 @@
+# Projects, their candidates, their history and their memory. `revision` is the one that the person was looking at: with another one nothing is changed.
+# Who acts has no argument here: the bridge says it. There is no question that gives a permission, makes a plan or installs.
+all       observation?=id
+open      id=id   offset?=int:0:500
+create    name=text:320
+rename    id=id   name=text:320   revision=int:1:2147483647
+archive   id=id   on=flag   revision=int:1:2147483647
+delete    id=id   revision=int:1:2147483647
+example
+add       id=id   observation=id   revision=int:1:2147483647   reason?=text:2000
+remove    id=id   candidate=id   revision=int:1:2147483647
+review    id=id   candidate=id   to=one:proposed|under_review|selected|rejected|withdrawn   revision=int:1:2147483647
+compare   id=id   candidates=ids:4
+history   id=id
+memory    id=id   before?=int:1:2147483647
+remember  id=id   on=flag
+record    id=id   candidate=id   result=one:helped|partial|not_helped|unknown   note?=text:500
+forget    id=id
+agents    id=id

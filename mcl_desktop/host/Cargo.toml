@@ -1,0 +1,17 @@
+# The host of the window. Built with Rust 1.101.0 (MSVC) and the versions of Cargo.lock, always with --locked. How to do it: ../README.md
+[package]
+name = "mcl-desktop"
+version = "0.1.0-alpha.1"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", default-features = false, features = ["config-toml"] }
+
+[dependencies]
+tauri = { version = "=2.13.1", default-features = false, features = ["wry", "config-toml", "custom-protocol"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+strip = true

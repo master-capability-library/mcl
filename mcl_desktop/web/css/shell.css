@@ -1,0 +1,82 @@
+/* The frame of the window: a lintel of glass, the page and a sill. Owner: shell.
+   What says where the person is is the edge of the glass, which is lit under the open page and moves to the next one. */
+#top { position: relative; z-index: 4; display: flex; align-items: center; gap: 0 var(--s-4); min-height: 3.5rem; padding: 0 1.75rem; border-bottom: 1px solid var(--rule);
+  background: linear-gradient(114deg, transparent 57%, var(--shine) 57% 65%, transparent 65% 66.5%, var(--shine) 66.5% 68%, transparent 68%), var(--glass) }
+.brand { display: flex; align-items: center; gap: .6rem; font: 400 1.5rem/1 var(--display); color: var(--title) }
+.brand svg { width: 1.125rem; height: 1.25rem }
+.brand rect { fill: var(--c) } .brand .plank { fill: var(--soft) }
+#top nav, #top .side { display: flex; align-self: stretch }
+#top nav button, #top .side button { border: 0; border-radius: 0; color: var(--soft); padding: 0 .8rem; background: none }
+#top :is(nav, .side) button:hover { color: var(--ink); background: var(--raised) }
+#top :is(nav, .side) button:focus-visible { outline-offset: -3px }
+#top button[aria-current] { color: var(--ink); anchor-name: --here }
+#top::after { content: ""; position: absolute; bottom: -1px; left: anchor(--here left, 0); right: anchor(--here right, 100%); height: 2px; background: var(--blue); transition: left var(--glide), right var(--glide) }
+#top .side svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round }
+#top .side button { display: flex; align-items: center; gap: .45rem; white-space: nowrap }
+#top .menu { display: none }
+
+#top form { position: relative; flex: 0 1 25rem; min-width: 7rem; margin-left: auto; display: flex; align-items: center }
+#top form input { width: 100%; background: var(--bg); padding: .4rem 6.25rem .4rem .75rem; text-overflow: ellipsis }
+#top form input::placeholder { color: var(--soft); opacity: 1 }
+#top form kbd { position: absolute; right: 2.4rem; color: var(--soft); background: none; box-shadow: none; pointer-events: none }
+#top form:focus-within kbd { visibility: hidden }
+#top form button { position: absolute; right: 2px; display: grid; place-items: center; width: 2.1rem; height: calc(100% - 4px); padding: 0; border: 0; color: var(--soft) }
+#top form button:hover { color: var(--ink) }
+#top form svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round }
+
+/* A page that takes its time: a light runs along the edge. Quick answers never show it. */
+body:has(> #main[aria-busy="true"]) #top::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; opacity: 0; animation: wait 1.4s .3s infinite linear;
+  background: linear-gradient(90deg, transparent, var(--sage), transparent) 0 / 30% 100% no-repeat }
+@keyframes wait { from { opacity: 1; background-position: -45% 0 } to { opacity: 1; background-position: 145% 0 } }
+
+main { position: relative; overflow: auto; outline: none; min-height: 0 }      /* relative: what is hidden for the eye inside it must not make the window longer */
+
+#foot { display: flex; align-items: center; gap: var(--s-1) var(--s-4); min-height: 2.25rem; --side: 1.75rem; padding: .2rem var(--side); font-size: var(--t-xs); color: var(--soft); background: var(--glass); border-top: 1px solid var(--rule) }
+#foot > * { flex: none } #foot .warns { flex: 1 1 0; min-width: 0 }
+.mode { color: var(--amber) }
+/* The result of what the person did. It takes the place of the texts of the sill, so it never covers a control. */
+#foot .toast { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: .6rem; margin: -.2rem calc(-1 * var(--side)) -.2rem 0; padding: .3rem var(--side) .3rem var(--s-3); background: var(--tint-good); color: var(--ink); font-size: var(--t-s); overflow-wrap: anywhere; animation: arrive .22s ease-out }
+.toast::before { content: ""; flex: none; width: .8rem; height: .4rem; margin-top: -.25rem; border: solid var(--sage); border-width: 0 0 2px 2px; rotate: -45deg }
+#foot:has(.toast) :is(.warns, .local:not([data-tone="bad"])) { display: none }
+@keyframes arrive { from { opacity: 0; translate: 0 .5rem } }
+
+/* Three widths: with words; with drawings in place of three words; and with the places in a menu. */
+@media (max-width: 1240px) {
+  #top { gap: 0 var(--s-3); padding: 0 1.1rem }
+  #top nav button { padding: 0 .6rem }
+  #top .side button { padding: 0 .55rem }
+  #top .side span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #foot { --side: 1.1rem }
+}
+@media (max-width: 940px) {
+  #top nav button { padding: 0 .45rem; font-size: var(--t-s) }
+  #top form input { padding-right: 2.4rem } #top form kbd { display: none }
+}
+@media (max-width: 760px) {
+  #top { flex-wrap: wrap }
+  #top::after { content: none }
+  #top .menu { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .7rem }
+  #top .menu::after { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; margin-top: -.2rem }
+  #top[data-menu] .menu::after { rotate: 225deg; margin-top: .2rem }
+  #top form { flex: 1 1 8rem; margin-block: .65rem }
+  #top nav { display: none }
+  #top[data-menu] nav { order: 1; flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: var(--s-2) }
+  #top[data-menu] nav button { padding: .5rem .6rem; text-align: left; font-size: var(--t-m) }
+  #top button[aria-current] { box-shadow: inset 0 -2px var(--blue) }
+}
+@media (max-width: 520px) {
+  #top { padding: 0 .75rem }
+  #top .side { display: none }
+  #top[data-menu] nav { padding: 0 }
+  #top[data-menu] .side { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: var(--s-2) }
+  #top[data-menu] .side button { padding: .5rem .6rem }
+  #top[data-menu] .side svg { display: none }
+  #top[data-menu] .side span { position: static; width: auto; height: auto; clip-path: none; text-align: left }
+  #foot { --side: .75rem } #foot .local:not([data-tone="bad"]) { display: none }
+}
+@media (max-width: 760px) and (max-height: 360px) { #foot .warns { display: none } }      /* a small window with a lot of zoom: the same words are in Ayuda */
+@media (forced-colors: active) {
+  #top::after { background: Highlight; forced-color-adjust: none }
+  #top button[aria-current] { text-decoration: underline; text-underline-offset: 4px }
+  .brand svg { forced-color-adjust: none }
+}

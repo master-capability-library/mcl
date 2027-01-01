@@ -1,0 +1,92 @@
+/* The pieces of ui.ts. Owner: shell. */
+.page { padding: 1.75rem; max-width: 100rem; margin: 0 auto }
+.lead { font-size: var(--t-l); color: var(--soft); max-width: 44rem }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1rem }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; font-variant-numeric: tabular-nums }
+.facts dt { color: var(--soft) }
+.plain li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0 }
+.plain b { font-weight: 500 }
+.swatch { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; background: var(--slot-other); flex: none }
+[data-slot="0"] { --c: var(--slot-0) } [data-slot="1"] { --c: var(--slot-1) } [data-slot="2"] { --c: var(--slot-2) } [data-slot="other"] { --c: var(--slot-other) }
+.swatch[data-slot] { background: var(--c) }
+
+table { border-collapse: collapse; width: 100%; max-width: 46rem; font-variant-numeric: tabular-nums }
+th, td { text-align: left; vertical-align: baseline; padding: .5rem 1.25rem .5rem 0; border-bottom: 1px solid var(--rule); font-weight: 400 }
+th { color: var(--soft); font-size: var(--t-xs); padding-bottom: .3rem }
+td strong { font-weight: 600 }
+tr[aria-current] td { background: var(--raised) } table:has(tr[aria-current]) :is(th, td):first-child { padding-left: .6rem }
+.table { position: relative; overflow-x: auto; max-width: 100% }  /* the place of its hidden title too: without it, it would make the page longer */
+.table[tabindex] { border-right: 1px solid var(--edge) }        /* there is more to the side: it can be moved with the arrows */
+
+/* A state: a mark of its own shape and the words, so that the colour only repeats them. */
+[data-tone="plain"] { --c: var(--soft) } [data-tone="good"] { --c: var(--sage) } [data-tone="warn"] { --c: var(--amber) } [data-tone="bad"] { --c: var(--red) }
+.state { white-space: nowrap }
+.state[data-tone] { color: var(--c) }
+.state[data-tone]::before { content: ""; display: inline-block; box-sizing: border-box; width: .5rem; height: .5rem; margin-right: .45rem; border: 1.5px solid currentColor; border-radius: 50% }
+.state[data-tone="good"]::before { border-width: .25rem }
+.state[data-tone="warn"]::before { border-radius: 0; rotate: 45deg }
+.state[data-tone="bad"]::before { border-width: .25rem; border-radius: 0 }
+
+/* A message in the page: an opaque pane of its tone. */
+.notice { background: var(--tint-warn); color: var(--ink); border-radius: var(--pane); padding: var(--s-4) var(--s-5) 1.1rem 2.9rem; max-width: 42rem; display: grid; gap: .6rem; justify-items: start; position: relative }
+.notice::before { content: ""; position: absolute; left: 1.2rem; top: 1.5rem; width: .55rem; height: .55rem; border: 2px solid var(--amber); rotate: 45deg }
+.notice h2 { margin: 0 }
+h1 + .notice { margin-top: 1rem }
+.empty { display: flex; gap: 1.75rem; align-items: center; padding: 1.5rem 0; max-width: 44rem }
+.empty button { margin-top: .75rem }
+.art { image-rendering: pixelated; flex: none }
+/* Something is on its way. It is only seen when it takes more than a moment. */
+.loading { color: var(--soft); padding: var(--s-5) 0; animation: late .2s .3s both }
+.loading::after { content: ""; display: block; width: 9rem; height: 2px; margin-top: var(--s-2); background: linear-gradient(90deg, var(--sage), var(--sage)) 0 / 30% 100% no-repeat var(--rule); animation: go 1.2s infinite alternate ease-in-out }
+@keyframes late { from { opacity: 0 } }
+@keyframes go { to { background-position: 100% 0 } }
+
+.action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem }
+.action[aria-busy="true"] button { background: linear-gradient(90deg, var(--sage), var(--sage)) 0 100% / 30% 2px no-repeat var(--raised); color: var(--soft); animation: under 1.2s infinite alternate ease-in-out; cursor: progress }
+@keyframes under { to { background-position: 100% 100% } }
+.why { color: var(--red); max-width: 40rem }
+
+.field { display: grid; gap: .3rem; max-width: 34rem }
+.field > label { font-weight: 600 }
+.field input[aria-invalid="true"] { border-color: var(--red) }
+input[type="text"], input[type="search"], input[type="number"], input[type="date"], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--edge); border-radius: var(--control); padding: .4rem .7rem; min-width: 0; max-width: 100% }
+textarea { line-height: 1.5; resize: vertical }
+select { appearance: none; padding-right: 2rem; cursor: pointer;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 1rem center / .32rem .32rem no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right .68rem center / .32rem .32rem no-repeat, var(--bg) }
+option { background: var(--glass); color: var(--ink) }
+:is(input, select, textarea):hover:not(:disabled) { border-color: var(--soft) }
+:is(input, select, textarea):disabled { color: var(--soft); border-color: var(--rule); cursor: default }
+input:is([type="radio"], [type="checkbox"]) { width: 1.05rem; height: 1.05rem; margin: 0; flex: none; accent-color: var(--blue) }
+label:has(> input) { display: flex; align-items: center; gap: .5rem; cursor: pointer } label:has(> input:disabled) { color: var(--soft); cursor: default }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5) }
+legend { padding: 0; margin-bottom: var(--s-2); font-weight: 600 }
+
+.tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0 .1rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem }
+.tabs [role="tab"] { border: 0; border-radius: 0; color: var(--soft); padding: .5rem .85rem; margin-bottom: -1px; box-shadow: inset 0 -2px transparent; transition: box-shadow var(--quick) }
+.tabs [role="tab"]:hover { color: var(--ink) }
+.tabs [role="tab"]:focus-visible { outline-offset: -3px }
+.tabs [role="tab"][aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--blue) }
+
+/* A question that stops everything else: the same glass as the frame, and opaque where one reads. */
+dialog.ask { color: var(--ink); border: 1px solid var(--edge); border-radius: var(--pane); padding: var(--s-5); width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; box-shadow: 0 1.5rem 4rem #0a101366;
+  background: linear-gradient(114deg, transparent 72%, var(--shine) 72% 84%, transparent 84% 87%, var(--shine) 87% 89%, transparent 89%), var(--glass) }
+dialog.ask::backdrop { background: #0a1013a6 }
+dialog.ask h2 { font-size: 1.375rem; margin-bottom: var(--s-3) }
+dialog.ask > * + * { margin-top: var(--s-3) }
+.answers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; padding-top: var(--s-3) }
+.answers button { padding: .55rem 1.15rem }
+button.main.danger { background: var(--red); border-color: var(--red) }
+
+.ascii { margin: 0; color: var(--soft); font: .75rem/1.15 var(--mono) }
+
+@media (max-width: 1000px) { .page { padding: 1.1rem } }
+@media (forced-colors: active) {
+  .tabs [role="tab"][aria-selected="true"] { text-decoration: underline; text-underline-offset: 4px }
+  .swatch { forced-color-adjust: none }
+  .notice, .toast { border: 1px solid }
+  .campus .one input:checked + label, button.toggle[aria-pressed="true"], .campus .stage .names .group[aria-pressed="true"], .evidence .pick[aria-current],
+  .community .tray button[aria-current], .collection .folders [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px }
+  .community .pick button[aria-pressed="true"]::before { background: Highlight; border-color: Highlight; forced-color-adjust: none }
+  :is(button.toggle[aria-pressed="true"], .campus .stage .names .group[aria-pressed="true"], .evidence .pick[aria-current], .community .tray button[aria-current],
+    .collection .folders [aria-pressed="true"], .page.projects :is(.shelf, .panes) button[aria-current]):focus-visible { outline: 4px double CanvasText; outline-offset: -4px }
+}

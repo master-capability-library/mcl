@@ -1,0 +1,46 @@
+/* Collection. Owner: services. Every rule starts with .collection. What entered is a book of entries: one shelf for each import. */
+.collection h3 { margin: 0 }
+.collection .entries { list-style: none; max-width: 80rem }
+.collection .entries > li { display: grid; grid-template-columns: 17rem minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: end; padding: 1.5rem 0; border-top: 1px solid var(--rule) }
+.collection .entries > li:first-child { border-top: 0; padding-top: .25rem }
+.collection .entries h2 { margin: 0; overflow-wrap: anywhere }
+.collection .shelf { display: block; max-width: 100%; height: auto; margin-bottom: .5rem }
+.collection .shelf .spine { fill: var(--c) } .collection .shelf .plate { fill: var(--paper); opacity: .8 } .collection .shelf .plank { fill: var(--wood) }
+.collection summary { color: var(--soft); width: fit-content } .collection summary:hover { color: var(--ink) }
+.collection .names { columns: 14rem; column-gap: 2rem; margin-top: .5rem }
+.collection .names li { break-inside: avoid; padding: .1rem 0; overflow-wrap: anywhere }
+
+.collection .bring { display: grid; grid-template-columns: 19rem minmax(0, 60rem); gap: 1.5rem 3rem; align-items: start }
+.collection .folders { display: grid; margin-bottom: .75rem; border: 1px solid var(--edge); border-radius: 6px; overflow: hidden }
+.collection .folders button { display: grid; gap: .15rem; text-align: left; border: 0; border-radius: 0; padding: .85rem 1.1rem; box-shadow: inset 3px 0 transparent }
+.collection .folders button + button { border-top: 1px solid var(--rule) }
+.collection .folders button:focus-visible { outline-offset: -3px }
+.collection .folders [aria-pressed="true"] { background: var(--raised); box-shadow: inset 3px 0 var(--blue) }
+.collection .folders strong { font-weight: 600 }
+.collection .preview > .empty { padding-top: 0 }
+.collection .preview > section:not(.empty, .notice) { display: grid; gap: 1.25rem } .collection .preview > section > * { min-width: 0 }
+.collection .preview h2 { margin: 0 } .collection .preview .lead { margin-top: -1rem }
+.collection .coming li { padding: .7rem 0; border-top: 1px solid var(--rule) } .collection .coming p { max-width: 44rem }
+.collection .care { color: var(--ink); margin-top: .2rem } .collection .care .state { white-space: normal }
+.collection .left { margin-top: .4rem } .collection .left li { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: .1rem 1.5rem; padding: .35rem 0 }
+.collection .go { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem }
+
+.collection .copies { display: grid; grid-template-columns: minmax(0, 52rem) minmax(16rem, 24rem); gap: 2rem 4rem }
+.collection .copies > div { display: grid; gap: 2rem; align-content: start } .collection .copies > div > * { min-width: 0 }
+.collection .copies .start { display: grid; gap: .75rem; justify-items: start }
+.collection .copies ol { list-style: none }
+.collection .copies ol > li { display: grid; gap: .3rem; padding: 1rem 0; border-top: 1px solid var(--rule) }
+.collection .do { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: .4rem }
+.collection .said:not(:empty) { margin-top: .6rem } .collection .said p, .collection .restored p { max-width: 44rem }
+.collection .made { display: grid; gap: 1.5rem } .collection .made:empty { display: none }
+.collection .restored { display: grid; gap: .3rem; justify-items: start; padding-left: 1.25rem; border-left: 3px solid var(--sage) }
+.collection .copies > section:last-child p { margin-top: .4rem }
+
+.collection .health { max-width: 60rem; display: grid; gap: 1.5rem }
+.collection .health li { display: grid; grid-template-columns: 14rem 12rem minmax(0, 1fr); gap: .25rem 1rem; padding: 1rem 0; border-top: 1px solid var(--rule) }
+.collection .health section { max-width: 44rem }
+@media (max-width: 1000px) {
+  .collection .bring, .collection .copies { grid-template-columns: minmax(0, 1fr) }
+  .collection .entries > li { grid-template-columns: minmax(0, 1fr) auto } .collection .came { grid-column: 1 / -1; grid-row: 2 }
+  .collection .health li, .collection .left li { grid-template-columns: minmax(0, 1fr) }
+}

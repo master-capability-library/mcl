@@ -1,0 +1,97 @@
+/* Every rule starts with .page.evidence or .evidence. Owner: evidence. */
+.evidence .crumb { margin-bottom: var(--s-4) }
+.evidence .bar .quiet { max-width: 62rem }
+.evidence .desk { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--s-6) var(--s-7); align-items: start }
+.evidence .index { display: grid; gap: var(--s-6) }
+.evidence .index .quiet + .picks { margin-top: var(--s-3) }
+.evidence .picks { border-top: 1px solid var(--rule) }
+.evidence .picks:empty { display: none }
+.evidence .picks li { border-bottom: 1px solid var(--rule) }
+.evidence .pick { display: grid; gap: .1rem; width: 100%; text-align: left; border: 0; border-radius: 0; padding: var(--s-3) var(--s-3) var(--s-3) 0; transition: padding var(--quick) }
+.evidence .pick[aria-current] { background: var(--raised); padding-left: var(--s-3); box-shadow: inset 2px 0 var(--blue) }
+.evidence .pick .what { font-weight: 600; overflow-wrap: anywhere }
+.evidence .whole { min-width: 0 }
+.evidence article > * + * { margin-top: var(--s-4) }
+.evidence article > section { margin-top: var(--s-6) }
+.evidence article h2 { overflow-wrap: anywhere }
+.evidence article > h2, .evidence .start h2 { font: 400 1.75rem/1.2 var(--display); margin: 0; max-width: 44rem }
+.evidence article > h2 + .quiet { margin-top: var(--s-1) }
+.evidence .verdict { font-size: var(--t-l); max-width: 46rem; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3) }
+.evidence article > p, .evidence .aside p { max-width: 46rem }
+.evidence .warn { color: var(--amber); margin-top: var(--s-2) }
+.evidence .dots { list-style: disc; padding-left: 1.1rem; display: grid; gap: var(--s-1) }
+.evidence h4 { font: 600 var(--t-s)/1.4 var(--text); color: var(--soft); margin: 0 }
+.evidence .do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3) }
+.evidence .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--s-5) var(--s-7) }
+.evidence bdi { overflow-wrap: anywhere }
+
+/* How something ended: the shape and the words say it, and the colour repeats it. Blue and red point to two sides; grey does not take any. */
+.evidence [data-outcome="for"], .evidence .index [data-tone="good"] { --c: var(--slot-0) }
+.evidence [data-outcome="against"] { --c: var(--red) } .evidence [data-outcome="unclear"] { --c: var(--amber) } .evidence [data-outcome="same"], .evidence [data-outcome="missing"] { --c: var(--soft) }
+.evidence .said { display: inline-flex; align-items: center; gap: .45rem; font-size: var(--t-s); white-space: nowrap }
+.evidence .said::before { content: ""; width: .7rem; height: .6rem; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); forced-color-adjust: none }
+.evidence .said[data-outcome="against"]::before { rotate: 180deg }
+.evidence .said[data-outcome="same"]::before { clip-path: polygon(0 35%, 100% 35%, 100% 65%, 0 65%) }
+.evidence .said[data-outcome="unclear"]::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) }
+.evidence .said[data-outcome="missing"]::before { clip-path: none; background: none; border: 1.5px dashed var(--c); border-radius: 50%; width: .65rem; height: .65rem }
+.evidence .verdict .said { font-size: inherit; font-weight: 600 }
+.evidence .ring [data-slot="other"] .wall { fill: none; stroke: var(--soft); stroke-width: 1.25; stroke-dasharray: 3 3 }
+.evidence .ring .swatch[data-slot="other"] { background: none; border: 1.5px dashed var(--soft) }
+.evidence .ring svg .key, .evidence .ring .unit { font-size: 15px }
+.evidence .index .chart.ring .seen { grid-template: auto auto / minmax(7rem, 11rem) minmax(8rem, 1fr); column-gap: var(--s-4) }
+
+/* The sheet: a card punched along its edge, as the ones of old libraries. A notch that is open is a point that somebody looked at. */
+.evidence .with { display: grid; grid-template-columns: minmax(0, 44rem) minmax(15rem, 22rem); gap: var(--s-5) var(--s-7); align-items: start; margin-top: var(--s-5) }
+.evidence .punched { list-style: none; margin: 0 0 var(--s-3); padding: var(--s-3) 0; background: var(--glass); border-radius: 0 var(--pane) var(--pane) 0 }
+.evidence .punched li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s-4); margin-left: 3.25rem; padding: .45rem var(--s-5) .45rem 0; border-bottom: 1px solid var(--rule) }
+.evidence .punched li:last-child { border-bottom: 0 }
+.evidence .punched li::before { content: ""; position: absolute; top: .7rem; left: -2.35rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--shade) }
+.evidence .punched li[data-looked="true"]::before { left: -3.25rem; width: 1.75rem; border-radius: 0 .43rem .43rem 0 }
+.evidence .punched h3 { margin: 0; font-weight: 400; color: var(--soft) }
+.evidence .punched [data-looked="true"] h3 { font-weight: 600; color: var(--ink) }
+.evidence .declared { flex-basis: 100%; padding: var(--s-2) 0; display: grid; gap: var(--s-1); justify-items: start }
+.evidence q { font: 1.0625rem/1.5 var(--display); overflow-wrap: anywhere; quotes: "«" "»" }
+.evidence .punched .warn { flex-basis: 100%; margin: 0 0 var(--s-1); font-size: var(--t-s); color: var(--soft) }
+.evidence .punched .warn::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .5rem; background: var(--amber); rotate: 45deg }
+.evidence .aside { display: grid; gap: var(--s-5) }
+
+/* The answer to a need. When nothing is suggested it has the same place and the same size. */
+.evidence .ask-for { gap: var(--s-5) }
+.evidence .ask-for textarea { width: 100% }
+.evidence .ask-for fieldset { display: grid; gap: var(--s-2) }
+.evidence .ask-for details[open] { display: grid; gap: var(--s-3) }
+.evidence .ask-for summary { color: var(--soft) }
+.evidence .ask-for .field { margin-top: var(--s-2) }
+.evidence .start { display: flex; gap: var(--s-5); align-items: center; max-width: 48rem }
+.evidence .start div > * + * { margin-top: var(--s-2) }
+.evidence .searched { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) }
+.evidence .word { border-bottom: 2px solid var(--blue); padding: 0 .15rem; overflow-wrap: anywhere }
+.evidence .word[data-none] { border-bottom: 2px dotted var(--soft); color: var(--soft) }
+.evidence .word small { margin-left: .4rem; font-size: var(--t-xs) }
+.evidence .candidates { list-style: none; max-width: 66rem }
+.evidence .candidates > li { padding: var(--s-5) 0; border-top: 1px solid var(--rule); display: grid; gap: var(--s-3) }
+.evidence .candidates > li:first-child { margin-top: var(--s-3) }
+.evidence .candidates h3 { font: 400 1.375rem/1.25 var(--heading); margin: 0 }
+.evidence .candidates h3 + .quiet { margin-top: calc(-1 * var(--s-2)) }
+.evidence .two > div { display: grid; gap: var(--s-2); align-content: start }
+.evidence .notches { display: inline-flex; gap: 3px; margin-right: .6rem; vertical-align: -1px }
+.evidence .notches i { width: .5rem; height: .8rem; border: 1px solid var(--edge); border-radius: 1px } .evidence .notches i[data-on] { background: var(--blue); border-color: var(--blue); forced-color-adjust: none }
+.evidence .out li { padding: var(--s-3) 0; border-top: 1px solid var(--rule) } .evidence .out .quiet { margin-left: var(--s-3) }
+
+/* The measurements: one thread for each case. */
+.evidence .pairs { max-width: 52rem }
+.evidence .plot.threads { display: grid; grid-template-columns: minmax(0, 540fr) minmax(0, 260fr); gap: 0 }
+.evidence .grid { stroke: var(--rule); stroke-width: 1 } .evidence .zero { stroke: var(--soft); stroke-width: 1.5 } .evidence .margin { fill: var(--raised) }
+.evidence .chart .scale { fill: var(--soft) } .evidence .chart .number { font-size: 17px; font-weight: 600 }
+.evidence .string { stroke: var(--c); stroke-width: 2; opacity: .6 } .evidence .thread[data-outcome="missing"] .string { stroke-dasharray: 3 4; opacity: .45 }
+.evidence .end, .evidence .case { fill: var(--c); stroke: var(--bg); stroke-width: 1.5 } .evidence .hollow { fill: var(--bg); stroke: var(--c) }
+.evidence .plot[data-reading] .thread:not([data-on]) { opacity: .22 }
+.evidence .thread[data-on] .string { opacity: 1; stroke-width: 3 } .evidence .thread[data-on] .case { stroke: var(--ink) }
+.evidence .span { stroke: var(--ink); stroke-width: 2 } .evidence .mean { fill: var(--ink); stroke: var(--bg); stroke-width: 2 }
+.evidence .worst .span { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 3 3 } .evidence .worst .mean { fill: var(--bg); stroke: var(--soft); stroke-width: 1.5 }
+.evidence .pairs .readout { margin-top: var(--s-3) } .evidence .pairs details { margin-top: var(--s-2) }
+.evidence .keys { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: var(--s-3) 0 } .evidence .keys b { margin-left: .45rem; font-weight: 600 }
+
+@media (max-width: 1400px) { .evidence .with { grid-template-columns: minmax(0, 1fr) } .evidence .desk { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); column-gap: var(--s-6) } }
+@media (max-width: 960px) { .evidence .desk { grid-template-columns: minmax(0, 1fr) } .evidence .index .chart { max-width: 26rem } }
+@media (max-width: 640px) { .evidence .plot.threads { grid-template-columns: minmax(0, 1fr) } }

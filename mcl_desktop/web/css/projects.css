@@ -1,0 +1,133 @@
+/* Proyectos. Owner: projects. The five answers are the five panes of one rose window: each one is lit by its own answer and by no other. */
+.page.projects .desk { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--s-5) var(--s-6); align-items: start }
+.page.projects .starts { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-2) 0 var(--s-3) }
+.page.projects .told { background: var(--tint-warn); border-radius: var(--pane); padding: var(--s-3) var(--s-4); margin-bottom: var(--s-4); max-width: 46rem }
+
+/* The projects, to the left. */
+.page.projects .shelf ul { display: grid; gap: 1px }
+.page.projects .shelf li button { display: grid; width: 100%; text-align: left; border-color: transparent; padding: .5rem .75rem; box-shadow: inset 1px 0 var(--rule); border-radius: 0 }
+.page.projects .shelf button[aria-current] { background: var(--glass); box-shadow: inset 3px 0 var(--blue) }
+.page.projects .shelf .name { overflow-wrap: anywhere }
+.page.projects .shelf button[aria-current] .name { font-weight: 600 }
+.page.projects .shelf :is(details, .link) { margin-top: var(--s-4) }
+.page.projects .shelf summary { color: var(--soft); margin-bottom: var(--s-1) }
+
+.page.projects .project { min-width: 0 }
+.page.projects .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--s-2) var(--s-5); margin-bottom: var(--s-3) }
+.page.projects .top > div:first-child { flex: 1 1 18rem; min-width: 0 }
+.page.projects .top h2 { font-size: 1.5rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere }
+.page.projects .marks { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); color: var(--soft); font-size: var(--t-s) }
+.page.projects .tools { display: flex; flex-wrap: wrap; gap: var(--s-2) }
+
+/* The window. The lead is always there; the glass only when the answer is yes; a dotted lead is an answer that nobody has. */
+.page.projects .rose { display: block; flex: none; overflow: visible }
+.page.projects .rose .lead { fill: none; stroke: var(--rule); stroke-width: 1 }
+.page.projects .rose .glass { fill: var(--bg); stroke: var(--edge); stroke-width: 1.5; stroke-linejoin: round }
+.page.projects .rose .facet { fill: none }
+.page.projects .rose .bead { fill: var(--rule) }
+.page.projects .rose .heart { fill: var(--c); stroke: var(--bg); stroke-width: 2 }
+.page.projects .rose [data-answer="yes"] .glass { fill: var(--pane-colour); stroke: var(--pane-colour) }
+.page.projects .rose [data-answer="yes"] .facet { fill: #fff; opacity: .2 }
+.page.projects .rose [data-answer="unknown"] .glass { stroke-dasharray: 3 3.4; stroke: var(--soft) }
+.page.projects .rose [data-pane="candidate"] { --pane-colour: var(--blue) }
+.page.projects .rose [data-pane="selected"] { --pane-colour: var(--sage) }
+.page.projects .rose [data-pane="authorized"] { --pane-colour: var(--amber) }
+.page.projects .rose [data-pane="installed"] { --pane-colour: var(--plum) }
+.page.projects .rose [data-pane="evaluated"] { --pane-colour: var(--ink) }
+.page.projects .rose .pane { transition: opacity var(--quick) }
+.page.projects .rose .dim { opacity: .22 }
+.page.projects .rose.big { width: 13.5rem; height: 13.5rem; position: sticky; top: var(--s-4) }
+.page.projects .rose.small { width: 3.25rem; height: 3.25rem }
+.page.projects .rose.small :is(.lead, .bead, .facet) { display: none }
+.page.projects .rose.small .glass { stroke-width: 2.6 }
+.page.projects .rose.small [data-answer="unknown"] .glass { stroke-dasharray: 5 5 }
+.page.projects .rose.key { width: 2.5rem; height: 2.5rem }
+.page.projects .rose.key :is(.lead, .bead, .heart) { display: none }
+.page.projects .rose.key .glass { stroke-width: 3 }
+.page.projects .rose.key [data-answer="unknown"] .glass { stroke-dasharray: 6 6 }
+.page.projects .rose.key [data-other] .glass { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: none }
+.page.projects .rose.key [data-other] .facet { display: none }
+/* The answer that has just changed, and only that one, is put in its place. */
+.page.projects .rose.big [data-new] :is(.glass, .facet) { animation: projects-set .55s cubic-bezier(.2, .8, .3, 1); transform-origin: 0 -11px }
+@keyframes projects-set { from { opacity: 0; transform: scale(.3) } 60% { transform: scale(1.09) } }
+
+/* Candidates: the list of windows and the one that is open. */
+.page.projects .glasshouse { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s-5) }
+.page.projects .column { display: grid; gap: var(--s-3); align-content: start; justify-items: start }
+.page.projects .panes { display: grid; width: 100% }
+.page.projects .panes button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .55rem .6rem; position: relative }
+.page.projects .panes button[aria-current] { background: var(--glass); box-shadow: inset 3px 0 var(--blue) }
+.page.projects .who { display: grid; overflow-wrap: anywhere; line-height: 1.35 }
+.page.projects .who .name { font-weight: 600 }
+.page.projects .candidate { background: var(--glass); border: 1px solid var(--rule); border-radius: var(--pane); padding: var(--s-5); min-width: 0; display: grid; gap: var(--s-4); justify-items: start }
+.page.projects .candidate > div { width: 100% }
+.page.projects .subject { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--s-2) var(--s-4) }
+.page.projects .subject h3 { font: 400 1.375rem/1.25 var(--heading); color: var(--title); margin: 0; overflow-wrap: anywhere }
+.page.projects .subject .swatch { margin-right: .45rem }
+.page.projects blockquote { border-left: 2px solid var(--edge); padding-left: var(--s-3); max-width: 44rem; white-space: pre-wrap; overflow-wrap: anywhere }
+.page.projects .warn { color: var(--amber) }
+.page.projects .five { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-5); align-items: start }
+.page.projects .five ul { display: grid }
+.page.projects .five li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); padding: .55rem 0; align-items: start }
+.page.projects .five li + li { border-top: 1px solid var(--rule) }
+.page.projects .five li p + .quiet { max-width: 34rem }
+.page.projects .five strong { font-weight: 600; margin-right: .35rem }
+.page.projects .decisions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem }
+.page.projects .decisions button { padding: .2rem .65rem; font-size: var(--t-s); border-color: var(--rule) }
+.page.projects .decisions button:hover { border-color: var(--edge) }
+.page.projects .decisions button[aria-pressed="true"] { background: var(--raised); border-color: var(--ink); font-weight: 600; cursor: default }
+.page.projects .near { border-top: 1px solid var(--rule); padding-top: var(--s-3); display: grid; gap: var(--s-2) var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) }
+.page.projects .near h4 { grid-column: 1 / -1; margin: 0; font-weight: 600 }
+.page.projects .missing { margin-top: var(--s-5); max-width: 46rem }
+.page.projects .missing p { margin-top: var(--s-2) }
+
+/* The other parts. */
+.page.projects .comparing { display: grid; gap: var(--s-5) }
+.page.projects .comparing fieldset label { border: 1px solid var(--rule); border-radius: var(--control); padding: .35rem .7rem }
+.page.projects .comparing fieldset label:has(:checked) { border-color: var(--edge); background: var(--glass) }
+.page.projects .compared { display: grid; gap: var(--s-2) }
+.page.projects .compared table { max-width: none }
+.page.projects .compared th:not(:first-child, :last-child) { color: var(--ink); font-weight: 600; font-size: var(--t-s); min-width: 9rem }
+.page.projects .compared td { overflow-wrap: anywhere }
+.page.projects .compared td:first-child { color: var(--soft); min-width: 8rem }
+.page.projects .differs { font-weight: 600 }
+.page.projects .why { color: var(--red) }
+.page.projects .history { display: grid; gap: var(--s-4); max-width: 52rem }
+.page.projects .history ol { list-style: none }
+.page.projects .history li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 0 var(--s-3); padding: .4rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere }
+.page.projects .history time { color: var(--soft); font-variant-numeric: tabular-nums }
+.page.projects :is(.memory, .agents) { display: grid; gap: var(--s-5); max-width: 56rem }
+.page.projects .switch { background: var(--glass); border: 1px solid var(--rule); border-radius: var(--pane); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3) }
+.page.projects .switch h3 { font: 400 var(--t-h2)/1.35 var(--heading); margin: 0 }
+.page.projects .remembered table { max-width: none }
+.page.projects .remembered td { overflow-wrap: anywhere }
+.page.projects .remembered > button { margin-top: var(--s-3) }
+.page.projects .agents section { display: grid; gap: var(--s-3) }
+.page.projects .agents h2 { margin: 0 }
+.page.projects .agents :is(p, dl, ul) { max-width: 44rem }
+
+/* What add.ts puts in a question and in the pages of others. */
+.projects-ask { display: grid; gap: var(--s-3); overflow-wrap: anywhere }
+.projects-ask [hidden] { display: none }
+.projects-ask .dots { list-style: disc; padding-left: 1.2rem }
+.projects-ask .facts dt { font-weight: 600; color: var(--ink) }
+.projects-ask :is(input[type="text"], select, textarea) { width: 100% }
+
+@media (max-width: 1180px) {
+  .page.projects .desk { grid-template-columns: minmax(0, 1fr) }
+  .page.projects .shelf ul { display: flex; flex-wrap: wrap; gap: var(--s-1) }
+  .page.projects .shelf li button { box-shadow: inset 0 -1px var(--rule) }
+  .page.projects .shelf button[aria-current] { box-shadow: inset 0 -3px var(--blue) }
+  .page.projects .shelf :is(details, .link) { margin-top: var(--s-2) }
+}
+@media (max-width: 1020px) { .page.projects .five { grid-template-columns: minmax(0, 1fr); justify-items: center } .page.projects .rose.big { position: static } .page.projects .five ul { width: 100% } }
+@media (max-width: 760px) {
+  .page.projects .glasshouse { grid-template-columns: minmax(0, 1fr) }
+  .page.projects .candidate { padding: var(--s-4) }
+  .page.projects .history li { grid-template-columns: 5rem minmax(0, 1fr) } .page.projects .history li .quiet { grid-column: 2 }
+}
+@media (forced-colors: active) {
+  .page.projects .rose { forced-color-adjust: none }
+  .page.projects :is(.shelf, .panes) button[aria-current] { outline: 2px solid Highlight; outline-offset: -2px }
+  .page.projects .decisions button[aria-pressed="true"] { text-decoration: underline }
+}

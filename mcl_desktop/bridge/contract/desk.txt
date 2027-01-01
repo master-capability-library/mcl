@@ -1,0 +1,6 @@
+# What the window may ask. One file for each area; one line for each question:   verb   argument=kind   argument?=kind (may be missing)
+#   text:N  a text of N characters at most       id      an identifier of MCL (up to 200)      ids:N  a list of up to N identifiers
+#   sha     64 hexadecimal digits                int:A:B a whole number between A and B         flag   true or false
+#   one:a|b one of these words
+# This is the only list: wire.py refuses everything else, the host in Rust is built with it and a test compares it with the interface.
+status

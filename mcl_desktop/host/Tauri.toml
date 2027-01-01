@@ -1,0 +1,19 @@
+# The window is made in src/main.rs, not here. TOML and not JSON because the repository does not version JSON files.
+productName = "MCL"
+version = "0.1.0-alpha.1"
+identifier = "local.mcl.desktop.candidate"
+
+[build]
+frontendDist = "../../build/desktop"
+
+[app]
+withGlobalTauri = true
+windows = []
+
+[app.security]
+csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+freezePrototype = true
+capabilities = ["main"]
+
+[bundle]
+active = false

@@ -1,0 +1,81 @@
+/* Ficha: who it is stays in sight, its text to read, and its slip. Owner: explore. */
+.card .crumb { margin-bottom: 1rem }
+.card .heading { display: flex; align-items: center; gap: 1.1rem; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: .6rem 0; border-bottom: 1px solid var(--rule) }
+.card .spine { position: relative; flex: none; width: 16px; height: 62px; background: var(--c); border-radius: 2px; box-shadow: inset 4px 0 0 color-mix(in srgb, var(--c) 86%, var(--paper)), inset -4px 0 0 color-mix(in srgb, var(--c) 82%, var(--wood-low)) }
+.card .spine::before, .card .spine[data-band="1"]::after, .card .spine[data-band="2"]::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: color-mix(in srgb, var(--c) 62%, var(--wood-low)) }
+.card .spine::before { bottom: 9px } .card .spine::after { top: 9px } .card .spine[data-band="2"]::after { box-shadow: 0 8px color-mix(in srgb, var(--c) 62%, var(--wood-low)) }
+.card .who { min-width: 0; flex: 1 }
+.card .heading h1 { overflow-wrap: anywhere }
+.card .ident { display: flex; flex-wrap: wrap; gap: 0 1.5rem; color: var(--soft); margin-top: .15rem }
+.card .deeds { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 1.75rem }
+.card .split { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 3rem; align-items: start }
+.card .body { min-width: 0 }
+.card .body > blockquote { font: 1.3125rem/1.5 var(--display); max-width: 48rem; overflow-wrap: anywhere; margin-bottom: 1.5rem }
+.card .means { color: var(--soft); max-width: 44rem; margin-bottom: 1.25rem } .card .means strong { color: var(--ink); font-weight: 600 }
+.card .ident .kind { color: var(--ink) }
+.card .warn { color: var(--amber); max-width: 44rem; margin-bottom: 1.25rem }
+.card .parts { display: grid; gap: 2.25rem; max-width: 56rem }
+.card .parts .table table { max-width: none }
+.card .parts :is(.table, .facts) + .quiet { margin-top: .75rem }
+.card .told-of .facts { gap: .55rem 1.5rem } .card .told-of .facts dd { min-width: 0; overflow-wrap: anywhere } .card .told { display: grid; gap: .2rem } .card .told-of .facts + .unsaid { margin-top: .75rem }
+.card .told-of .byline { max-width: none; margin-bottom: 0 }
+.card .told-of .absent + div { margin-top: 1rem } .card .told-of section > .dots + .quiet, .card .told-of section > div + :is(.quiet, .dots) { margin-top: .75rem }
+.card .parts .plain { margin-top: .5rem }
+.card .parts .plain li { justify-content: flex-start; gap: 1.5rem }
+.card .dots { list-style: disc; padding-left: 1.1rem; display: grid; gap: .3rem }
+.card aside { position: sticky; top: 6.5rem; display: grid; gap: .5rem }
+.card aside h2 { margin: .9rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule) }
+.card aside dd { overflow-wrap: anywhere }
+.card aside .facts { gap: .3rem 1rem }
+.card aside .dots { font-size: var(--t-s, .875rem) }
+
+/* The text of somebody else: one column to read, and its parts beside it when there are enough of them. */
+.card .reading.indexed { display: grid; grid-template-columns: minmax(0, 44rem) minmax(9rem, 13rem); gap: 2.5rem; align-items: start }
+.card .index { order: 2; position: sticky; top: 6.5rem; font-size: var(--t-s, .875rem); max-height: calc(100vh - 14rem); overflow: auto; padding: 2px }
+.card .index h2 { font: 600 var(--t-s, .875rem)/1.4 var(--text); color: var(--soft) }
+.card .index .link { color: var(--ink); text-decoration-color: transparent; padding: .2rem 0; overflow-wrap: anywhere }
+.card .index .link:hover { text-decoration-color: currentColor }
+.card .index [data-level="2"] { padding-left: .8rem } .card .index [data-level="3"] { padding-left: 1.6rem }
+.card .byline { max-width: 44rem; display: grid; gap: .25rem; color: var(--soft); font-size: var(--t-s, .875rem); padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule) }
+.card .byline strong { color: var(--ink); font-weight: 600 }
+.card .absent { display: grid; gap: .5rem; max-width: 40rem }
+.card .md { max-width: 44rem; font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere }
+.card .md > * + * { margin-top: 1.05rem }
+.card .md :is(h3, h4, h5, h6) { font: 400 1.0625rem/1.35 var(--heading, var(--display)); color: var(--title, var(--ink)); scroll-margin-top: 7rem; margin-bottom: 0; outline: none }
+.card .md > :is(h3, h4, h5, h6):not(:first-child) { margin-top: 2rem }
+.card .md h3 { font-size: 1.625rem } .card .md h4 { font-size: 1.3125rem } .card .md h5 { font-size: 1.125rem }
+.card .md :is(h3, h4, h5, h6):focus-visible { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 5px }
+.card .md :is(h3, h4, h5, h6) + * { margin-top: .5rem }
+.card .md :is(ul, ol) { padding-left: 1.5rem; margin-bottom: 0 }
+.card .md ul { list-style: disc } .card .md ul ul { list-style: circle }
+.card .md li > * + * { margin-top: .35rem }
+.card .md li + li { margin-top: .3rem } .card .md .loose > li + li { margin-top: .9rem }
+.card .md blockquote { font: inherit; color: var(--soft); border-left: 2px solid var(--edge); padding-left: 1.1rem; margin-inline: 0; margin-bottom: 0 }
+.card .md blockquote > * + * { margin-top: .7rem }
+.card .md hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0 }
+.card .md code { font-size: .875em; background: var(--glass); border-radius: 3px; padding: .1em .3em }
+.card .md pre { margin-bottom: 0; font: .875rem/1.6 var(--mono); background: var(--glass); border-radius: 4px; padding: .9rem 1.1rem; overflow: auto; max-height: 34rem; white-space: pre; overflow-wrap: normal }
+.card .md .language { font: var(--t-xs, .8125rem)/1.4 var(--mono); color: var(--soft); margin-bottom: .25rem }
+.card .md .html { font: .875rem/1.6 var(--mono); white-space: pre-wrap; color: var(--soft) }
+.card .md .address, .card .md .tag { color: var(--soft); background: none; padding: 0 }
+.card .md .link { text-decoration: underline dotted; text-decoration-color: var(--edge); text-underline-offset: 4px }
+.card .md .image { color: var(--soft); font-style: italic }
+.card .md .hidden { font: .8125rem/1.4 var(--text); color: var(--amber); border: 1px dashed var(--amber); border-radius: 3px; padding: 0 .3em; white-space: nowrap }
+.card .md table { max-width: none; width: auto; min-width: 60%; font-size: .9375rem; line-height: 1.5 }
+.card .md th { color: var(--ink); font-weight: 600 }
+.card .md .matter { font-size: var(--t-s, .875rem); color: var(--soft) }
+.card .md .matter summary { cursor: pointer; width: fit-content }
+.card .md .matter pre { margin-top: .6rem; color: var(--ink) }
+
+@media (max-width: 1400px) {
+  .card .reading.indexed { display: block }
+  .card .index { position: static; max-height: 14rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); max-width: 44rem }
+}
+@media (max-width: 1000px) {
+  .card .split { grid-template-columns: minmax(0, 1fr); gap: 2rem }
+  .card aside { position: static }
+  .card .deeds { margin-bottom: 1.25rem }
+  .card .spine { height: 48px }
+}
+/* With little height (200 % of zoom) the text needs all of it. */
+@media (max-height: 560px) { .card .heading, .card aside, .card .index { position: static } .card .md :is(h3, h4, h5, h6) { scroll-margin-top: 1rem } }

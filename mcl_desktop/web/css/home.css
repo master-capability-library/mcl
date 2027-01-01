@@ -1,0 +1,87 @@
+/* Inicio: a front of glass before the campus. Four bays of the same width from the first line to the last. Owner: dashboard.
+   The words of the opening are on the ground of the page: the sky goes away before it gets there. Only the pane of the big numbers lets 30 % through, and has
+   only --ink and --title over it: with the worst that can be behind they keep 4.5 to 1 (tests/test_desktop_home.py). The others are opaque. */
+.shelf { outline-offset: 4px; border-radius: 2px }               /* the list of shelf.ts: this page has none now, but the one of the campus takes its shape from here */
+
+.home { --bay: 1.5rem; position: relative; isolation: isolate }
+.home .vista { position: absolute; z-index: -1; top: -22px; right: 0; width: 1120px; height: 500px; image-rendering: pixelated; opacity: 0; transition: opacity var(--glide) }
+.home .vista[data-painted] { opacity: 1 }
+.home .words { max-width: 27rem; min-height: 20.75rem; padding-top: 1.75rem }
+.home h1 { font-size: 3.5rem; line-height: 1.05; letter-spacing: -.02em }
+.home .lead { margin-top: .9rem; color: var(--ink) }
+.home .enter { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem }
+.home .enter button { padding: .55rem 1.15rem }
+.home .enter button:not(.main) { background: var(--bg) } .home .enter button:not(.main):hover { background: var(--raised) }
+.home .last { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 0 .9rem; width: 100%; margin-top: 1.5rem; padding: .7rem .2rem; text-align: left; border: 0; border-top: 1px solid var(--rule); border-radius: 0 }
+.home .last .verb { color: var(--blue); font-weight: 600 } .home .last .title { overflow-wrap: anywhere } .home .last:hover { background: none } .home .last:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+.home .arrow { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; align-self: center; transition: transform var(--quick) } .home .last .arrow { color: var(--blue) } .home .last:hover .arrow { transform: translateX(3px) }
+
+/* The front: one frame, and between its panes a mullion. */
+.home .front { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid color-mix(in srgb, var(--edge) 70%, transparent); border-radius: var(--pane); overflow: hidden;
+  box-shadow: 0 1px 0 var(--sheen) inset, 0 2rem 3.5rem -2rem var(--drop), 0 .35rem .9rem -.4rem var(--drop) }
+:root { --sheen: #ffffff24; --gleam: #ffffff0b; --drop: #04080acc } [data-theme="light"] { --sheen: #ffffff; --gleam: #ffffff52; --drop: #2b4a5966 }
+.home .figures { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto auto auto; position: relative; z-index: 0 }
+/* The glass is a sheet behind the numbers, only as big as their pane: a picture of the window that PrintWindow takes can miss a layer with a blur, and what is painted over it. */
+.home .figures::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg, transparent 55%, var(--gleam) 55% 62%, transparent 62% 63.5%, var(--gleam) 63.5% 65%, transparent 65%), color-mix(in srgb, var(--glass) 70%, transparent); backdrop-filter: blur(9px) saturate(1.25) }
+.home .figures li { padding: 1rem var(--bay) 1.1rem; display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0 }
+.home .figures b { align-self: last baseline; font: 400 2.5rem/1.05 var(--display); color: var(--title); font-variant-numeric: lining-nums; letter-spacing: -.02em }
+.home .figures .what { font-weight: 600; overflow-wrap: anywhere } .home .figures .link { color: var(--ink); font-weight: 600 }
+.home .figures .more { font-size: var(--t-s) } .home .figures .whole b { font-size: 4.5rem; line-height: .95 }
+.home .figures .open b::before { content: ""; display: inline-block; width: .3em; height: .3em; margin-right: .3em; vertical-align: .16em; rotate: 45deg; background: var(--amber); forced-color-adjust: none }          /* something waits: the only amber of the front */
+.home .figures .arrow { display: inline-block; margin-left: .35rem; vertical-align: -.12em }
+.home .bay { background: var(--glass); padding: 1.25rem var(--bay) 1.4rem; min-width: 0; border-top: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) }
+.home .figures .open { border-left: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) }
+.home .share { grid-column: span 2 }
+.home .hollow { grid-template-columns: minmax(0, 1fr); background: var(--glass); padding: .5rem 1.75rem }
+.home .hollow button { background: var(--blue); border-color: var(--blue); color: var(--on-main); font-weight: 600 } .home .hollow button:hover { filter: brightness(1.08) }
+
+.home .dial { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); gap: 1rem 2.25rem; align-items: center }
+.home .dial svg { display: block; width: 100%; height: auto; forced-color-adjust: none }
+.home .dial .sphere path { fill: none; stroke: var(--edge); stroke-width: 1.25; stroke-linecap: round } .home .dial .sphere circle { fill: var(--edge) } .home .dial .track { fill: none; stroke: var(--raised); stroke-width: 24 }
+.home .dial .arc { fill: var(--c); fill-rule: evenodd; transition: opacity var(--quick) } .home .dial .arc[data-off] { opacity: .28 }
+.home .dial .arc[data-loose] { fill: transparent; stroke: var(--c); stroke-width: 1.5 } .home .dial .swatch[data-loose] { background: none; border: 1.5px solid var(--c) }
+.home .dial .big { font: 400 var(--size) var(--display); fill: var(--title); font-variant-numeric: lining-nums; letter-spacing: -.02em } .home .dial .under { font: 14px var(--text); fill: var(--soft) }
+.home .dial li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 4rem; gap: 0 .75rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--rule); transition: opacity var(--quick) }
+.home .dial li:first-child { border-top: 0 } .home .dial .what { overflow-wrap: anywhere }
+.home .dial li b { font: 400 1.5rem/1 var(--display); color: var(--title); font-variant-numeric: lining-nums tabular-nums } .home .dial .percent { color: var(--soft); font-size: var(--t-s); text-align: right; font-variant-numeric: tabular-nums }
+
+/* Two registers that are never added: each with its pane, its mark and its own total. */
+.home :is(.kept, .said) h2 { padding-left: .9rem; border-left: 4px solid var(--blue) }
+.home .said h2 { border-left: 4px double var(--plum) } .home .said .meter { --fill: var(--plum) }
+.home .of { color: var(--soft) } .home .of b { font: 400 2.5rem/1.2 var(--display); color: var(--title); font-variant-numeric: lining-nums; letter-spacing: -.01em; margin-right: .1rem }
+.home :is(.kept, .said) .quiet { margin-top: .4rem } .home .said .link { margin-top: .6rem } .home .told { min-height: 9.5rem }
+.home .source { margin-top: .75rem }
+
+/* The lines below: the name in the first bay, and the rest in the other three. */
+.home .line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--rule) }
+.home .line > div:first-child { padding-right: 2rem } .home .line h2 { font-size: 1.5rem; line-height: 1.25; scroll-margin-top: 1.5rem }
+.home .line > :not(:first-child) { grid-column: 2 / -1; min-width: 0 }
+.home .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.home .three > * { padding: 0 var(--bay); min-width: 0 } .home .three > * + * { border-left: 1px solid var(--rule) }
+.home .three > :first-child { padding-left: 0 } .home .three > :last-child { padding-right: 0 }
+.home .steps li { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem } .home .steps h3 { overflow-wrap: anywhere; margin: 0 }
+.home .steps button { margin-top: auto } .home .steps .quiet { padding-bottom: .7rem } .home .steps .first { background: var(--raised); border-color: var(--blue) }
+.home .link { overflow-wrap: anywhere }
+.home .three .of b { font-size: 2rem }
+.home .meter { display: block; height: 5px; margin: .15rem 0 .6rem; background: linear-gradient(to right, var(--fill, var(--blue)) calc(100% * var(--part)), var(--raised) 0); border-radius: 1px; forced-color-adjust: none }
+.home .signal { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding-left: .9rem; border-left: 4px solid var(--amber) }
+.home .land figcaption { font-weight: 400; color: var(--soft) }
+.home .changes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; padding: .25rem 0 }
+.home .changes li b { margin-left: auto; font-weight: 500 }
+.home .changes .swatch { align-self: center }
+.home .changes section > button { margin-top: .75rem }
+.home .changes .date > p { color: var(--soft); font-size: var(--t-s) }
+.home .changes .project { display: grid }
+
+@media (max-width: 1200px) {
+  .home { --bay: 1.1rem }
+  .home .vista { width: 840px; height: 375px } .home .words { max-width: 21rem; min-height: 15.5rem; padding-top: 1rem } .home h1 { font-size: 2.75rem }
+  .home .front { grid-template-columns: repeat(2, minmax(0, 1fr)) } .home .figures li:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) }
+  .home .line { grid-template-columns: minmax(0, 1fr) } .home .line > :not(:first-child) { grid-column: auto }
+}
+@media (max-width: 900px) {
+  .home .vista { position: static; display: block; width: 560px; max-width: 100%; height: auto; margin: 0 auto -5.5rem } .home .opening { display: flex; flex-direction: column-reverse } .home .words { min-height: 0; max-width: none; padding: 0 0 .5rem }
+}
+@media (max-width: 640px) { .home :is(.three, .dial, .front) { grid-template-columns: minmax(0, 1fr) } .home .figures { grid-template-columns: repeat(2, minmax(0, 1fr)) } .home .dial svg { max-width: 14rem } .home .share { grid-column: auto } .home .three > * { padding: .9rem 0 } .home .three > * + * { border-left: 0; border-top: 1px solid var(--rule) } }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .home .figures { background: var(--glass) } .home .figures::before { display: none } }
+@media (forced-colors: active) { .home .swatch { forced-color-adjust: none } }

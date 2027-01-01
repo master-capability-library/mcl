@@ -1,0 +1,41 @@
+/* What every element of the window starts from. Owner: shell. */
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+html { accent-color: var(--blue); scrollbar-color: var(--edge) transparent }
+body { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--bg); color: var(--ink); font: var(--t-m)/1.55 var(--text) }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, figure { margin: 0; padding: 0 }
+ul { list-style: none }
+h1, h2 { color: var(--title); text-wrap: balance; font-variant-numeric: lining-nums }
+h1 { font-family: var(--display); font-size: var(--t-h1); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; outline: none }
+h2 { font-family: var(--heading); font-size: var(--t-h2); font-weight: 400; line-height: 1.35; margin-bottom: var(--s-2) }
+h3 { font: 600 var(--t-m)/1.4 var(--text); margin-bottom: var(--s-1) }
+p { text-wrap: pretty }
+code { font: var(--t-xs)/1.5 var(--mono); overflow-wrap: anywhere }
+kbd { font: var(--t-xs)/1.4 var(--mono); color: var(--ink); background: var(--raised); border-radius: 3px; padding: .1rem .4rem; box-shadow: 0 1px 0 var(--edge); white-space: nowrap }
+summary { cursor: pointer }
+::selection { background: var(--blue); color: var(--on-main) }
+.quiet { color: var(--soft); font-size: var(--t-s) }
+.gap { flex: 1 }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+:is(h1, h2):focus-visible { outline: none }                     /* they get the focus when the person goes to them, but they are not controls */
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--glass); color: var(--ink); padding: .5rem 1rem; z-index: 5 }
+.skip:focus { top: .5rem }
+
+button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--edge); border-radius: var(--control); padding: .4rem .85rem; cursor: pointer; transition: background-color var(--quick), border-color var(--quick) }
+button:hover { background: var(--raised) }
+button:active { background: var(--rule) }
+button.main { background: var(--blue); border-color: var(--blue); color: var(--on-main); font-weight: 600; padding: .55rem 1.15rem }
+button.main:hover { filter: brightness(1.08) }
+button.main:active { filter: brightness(.94) }
+button.link { border: 0; padding: 0; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-align: left; border-radius: 2px }
+button.link:hover { background: none; text-decoration-thickness: 2px }
+button.flat { border-color: transparent; color: var(--soft); padding: .4rem .6rem }
+button.flat:hover { color: var(--ink) }
+button.toggle[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: var(--on-main) }
+button:disabled, button[aria-disabled="true"] { color: var(--soft); border-color: var(--rule); background: none; cursor: default; filter: none }
+button.main:is(:disabled, [aria-disabled="true"]) { background: var(--raised) }
+
+/* Less motion, asked by Windows or in Ajustes: things change at once. */
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important } }
+:root[data-calm] *, :root[data-calm] *::before, :root[data-calm] *::after { transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important }

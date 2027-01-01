@@ -1,0 +1,9 @@
+summary
+preview  folder=one:clean|mixed|again
+apply    folder=one:clean|mixed|again  plan=sha  confirmed=flag
+batch    batch=text:80
+remove   batch=text:80  confirmed=flag
+backup
+check    copy=int:1:9
+restore  copy=int:1:9  sha=sha  confirmed=flag
+diagnose

@@ -1,0 +1,19 @@
+/* Ajustes: one line for each choice, what it is to the left and what can be chosen to the right. Owner: shell. */
+.settings { max-width: 68rem; margin: 0 }
+.settings fieldset { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 var(--s-6); padding: var(--s-5) 0; border-top: 1px solid var(--rule) }
+.settings legend { float: left; font: 400 var(--t-h2)/1.35 var(--heading); font-variant-numeric: lining-nums; color: var(--title); margin: 0 }
+.settings legend + .quiet { grid-column: 1 }
+.settings .options { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; align-items: start; gap: var(--s-3) var(--s-5) }
+.settings .look { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) }
+.settings .pair { grid-column: 1 / -1; position: relative; display: block; width: 9.5rem; height: 6rem; border-radius: var(--pane); overflow: hidden; border: 1px solid var(--edge) }
+.settings .look:has(:checked) .pair { outline: 2px solid var(--blue); outline-offset: 2px }
+.settings .mini { position: absolute; inset: 0; display: grid; grid-template-rows: 1rem 1fr; background: var(--bg) }
+.settings .mini + .mini { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%) }
+.settings .mini i { background: var(--glass); border-bottom: 1px solid var(--rule) }
+.settings .case { align-self: end; display: flex; align-items: end; gap: 2px; margin: 0 .7rem .7rem; height: 3rem; border-bottom: 4px solid var(--wood) }
+.settings .case b { flex: 1; height: 82%; background: var(--c) } .settings .case b:nth-child(2n) { height: 100% } .settings .case b:nth-child(3n) { height: 70% }
+@media (max-width: 760px) {
+  .settings fieldset { grid-template-columns: minmax(0, 1fr); gap: var(--s-3) }
+  .settings .options { grid-column: 1; grid-row: auto }
+}
+@media (forced-colors: active) { .settings .pair { forced-color-adjust: none } }

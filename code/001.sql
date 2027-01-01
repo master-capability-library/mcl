@@ -1,0 +1,16 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS source_files(id INTEGER PRIMARY KEY,snapshot TEXT NOT NULL,archive TEXT NOT NULL,member TEXT NOT NULL,sha256 TEXT NOT NULL CHECK(length(sha256)=64),bytes INTEGER NOT NULL,expected_rows INTEGER,status TEXT NOT NULL DEFAULT 'VERIFIED',rows INTEGER,UNIQUE(archive,member));
+CREATE TABLE IF NOT EXISTS import_errors(file_id INTEGER REFERENCES source_files,ordinal INTEGER,reason TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS locations(id INTEGER PRIMARY KEY,repo TEXT NOT NULL,path TEXT NOT NULL,rule TEXT NOT NULL DEFAULT 'github-exact-v1',UNIQUE(repo,path,rule));
+CREATE TABLE IF NOT EXISTS observations(id INTEGER PRIMARY KEY,file_id INTEGER NOT NULL REFERENCES source_files,ordinal INTEGER NOT NULL CHECK(ordinal>0),snapshot TEXT NOT NULL,source_id TEXT NOT NULL,original_key TEXT NOT NULL,row_sha256 TEXT NOT NULL CHECK(length(row_sha256)=64),name TEXT NOT NULL,kind TEXT NOT NULL,summary TEXT NOT NULL,repo_url TEXT NOT NULL,path TEXT NOT NULL,location_id INTEGER REFERENCES locations,domain TEXT NOT NULL,evidence_declared TEXT NOT NULL,evidence_source_normalized TEXT,inspection TEXT NOT NULL,declared_ref TEXT NOT NULL,commit_sha TEXT,license TEXT NOT NULL,risk_json TEXT NOT NULL,path_exists TEXT NOT NULL,consulted_at TEXT NOT NULL,UNIQUE(file_id,ordinal),UNIQUE(snapshot,source_id));
+CREATE TABLE IF NOT EXISTS hashes(observation_id INTEGER NOT NULL REFERENCES observations,method TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(observation_id,method));
+CREATE TABLE IF NOT EXISTS auxiliary_rows(file_id INTEGER NOT NULL REFERENCES source_files,ordinal INTEGER NOT NULL,key_a TEXT,key_b TEXT,payload TEXT NOT NULL,PRIMARY KEY(file_id,ordinal)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memberships(file_id INTEGER NOT NULL REFERENCES source_files,ordinal INTEGER NOT NULL,collection_key TEXT NOT NULL,member_key TEXT NOT NULL,member_path TEXT NOT NULL,p2_id TEXT NOT NULL,method TEXT NOT NULL,commit_sha TEXT NOT NULL,blob_sha TEXT NOT NULL,body_sha256 TEXT NOT NULL,unit TEXT NOT NULL,PRIMARY KEY(file_id,ordinal)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS crosswalk_report(file_id INTEGER NOT NULL REFERENCES source_files,ordinal INTEGER NOT NULL,gpt_id TEXT NOT NULL,status TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(file_id,ordinal));
+CREATE INDEX IF NOT EXISTS obs_location ON observations(location_id,snapshot);
+CREATE INDEX IF NOT EXISTS obs_domain ON observations(domain,snapshot);
+CREATE INDEX IF NOT EXISTS obs_original_key ON observations(original_key,snapshot);
+CREATE INDEX IF NOT EXISTS aux_key ON auxiliary_rows(key_a);
+CREATE INDEX IF NOT EXISTS cross_gpt ON crosswalk_report(gpt_id);
+CREATE VIRTUAL TABLE IF NOT EXISTS search_fts USING fts5(name,summary,content='observations',content_rowid='id',tokenize='unicode61');
+PRAGMA user_version=1;

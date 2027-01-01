@@ -1,0 +1,5 @@
+# What the agents that use the MCP server ask and get, while the campus is on the screen (mcl_mcp/activity.py writes it). Owner: eventos.
+# watch -> {events: [{agent: n, state: asked|answered|left, did: search|record|versions|place|stats|left, ok, books: Book[], elsewhere: n, untrusted: {client?}}], dropped}
+# `ok`, `books` and `elsewhere` mean something only with `answered`. An `asked` may never have its `answered` (a server ended by force), nor the other way round.
+watch
+rest

@@ -1,0 +1,21 @@
+# Identidad pública de MCL. Decisión del fundador: unos cinco minutos. Nadie más la llena.
+#
+# 1. Sustituye cada {{…}} de abajo. Lo que escribas aquí será PÚBLICO.
+#      titular    persona, seudónimo u organización que tiene los derechos (sale en NOTICE y en la línea de copyright)
+#      anio       año de la primera publicación, con cuatro cifras
+#      contacto   por dónde avisar de un problema de seguridad: un correo creado para esto o una dirección https
+#      sitio      dirección https donde vivirá el proyecto
+# 2. Comprueba:  python -I -B tools/release/identity.py
+#    Aplica:     python -I -B tools/release/identity.py --apply
+#    Escribe NOTICE con NOTICE_template.txt, llena SECURITY.md y añade NOTICE a package_list.txt. Revisa y confirma los cambios.
+# 3. Antes de construir, da los nombres que NO deben salir, separados por ';', en la variable MCL_RELEASE_PRIVATE_NAMES:
+#    tu nombre legal si usas seudónimo, tus correos, usuarios, equipos y carpetas. No se guardan ni se muestran.
+#
+# Mientras quede un hueco, el constructor bloquea la publicación. Aparte faltan confirmar de quién es el código recibido en
+# code/ (docs/LICENSING.md, puntos 2 y 3: conviene una revisión legal) y la autorización
+# expresa (docs/LICENSING.md y package_list.txt).
+
+titular = MCL
+anio = 2027
+contacto = https://github.com/master-capability-library/mcl/security/advisories/new
+sitio = https://github.com/master-capability-library/mcl

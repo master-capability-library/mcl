@@ -1,0 +1,92 @@
+/* Campus */
+.page.campus { max-width: none; height: 100%; display: flex; flex-direction: column; padding-top: 1.1rem; padding-bottom: 1.1rem }
+.campus .bar { align-items: baseline; gap: .5rem; margin-bottom: .6rem }
+.campus .bar .quiet { margin-left: .5rem }
+.campus .bar button { font-size: .875rem; padding: .3rem .75rem }
+.campus h1 { font-size: 1.75rem }
+
+/* the controls: one line above the scene, that folds when there is no room */
+.campus .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: .75rem; font-size: .875rem }
+.campus fieldset { border: 0; margin: 0; padding: 0; min-width: 0; gap: 0; display: flex; align-items: center; flex-wrap: wrap }
+.campus legend { float: left; margin: 0; padding: 0 .6rem 0 0; font-weight: 400; color: var(--soft) }
+.campus .one { position: relative; display: flex }
+.campus .one input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.campus .one label { padding: .3rem .7rem; border-radius: 6px; color: var(--soft); white-space: nowrap }
+.campus .one input:hover + label { color: var(--ink); background: var(--raised) }
+.campus .one input:checked + label { color: var(--ink); background: var(--raised); box-shadow: inset 0 -2px 0 var(--blue) }
+.campus .one input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 1px }
+.campus .air { gap: .5rem }
+.campus .air select { padding: .25rem 1.9rem .25rem .6rem; font-size: inherit }
+.campus .air label { color: var(--soft); margin-left: .4rem }
+.campus .air input { width: 8rem; accent-color: var(--blue) }
+.campus .air output { min-width: 2.6rem; font-variant-numeric: tabular-nums }
+.campus fieldset:disabled, .campus .toggle:disabled { opacity: .5 }
+
+.campus .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.5rem }
+.campus .stage { position: relative; min-height: 20rem; border-radius: 10px; overflow: hidden; background: var(--glass); display: grid }
+.campus .stage .view { position: absolute; inset: 0; border-radius: 10px }
+.campus .stage .view:focus-visible { outline: none } .campus .stage:has(.view:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px }          /* the canvas is over the view and would hide it */
+.campus .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none }
+.campus .stage canvas.over { cursor: pointer }
+.campus .stage canvas.held { cursor: grabbing }
+.campus .stage[data-state="opening"] canvas { opacity: .35 }
+.campus .stage .notice { place-self: center; margin: 2rem }
+.campus .stage .tip { position: absolute; left: .75rem; bottom: .75rem; max-width: min(33rem, 62%); background: var(--glass); color: var(--ink); padding: .3rem .7rem; border-radius: 6px; font-size: .8125rem; pointer-events: none }
+
+/* the names of the collections and of the buildings, near what they name; a line says of what it is a name that had to go far */
+.campus .stage .names { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.campus .stage .names button { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--glass); border: 1px solid var(--rule); border-radius: 6px;
+  padding: .15rem .55rem; font-size: .8125rem }
+.campus .stage .names .group { border-bottom: 3px solid var(--c) }
+.campus .stage .names .group[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.campus .stage .names .door { font: 400 .9375rem/1.4 var(--display) }
+.campus .stage .names button:hover { border-color: var(--edge) }
+.campus .stage .leads { position: absolute; inset: 0; width: 100%; height: 100% } .campus .stage .leads path { fill: none; stroke: var(--glass); stroke-width: 4; stroke-linecap: round } .campus .stage .leads path + path { stroke: var(--ink); stroke-width: 1.5 }
+
+.campus .stage .lens { position: absolute; right: .75rem; top: .75rem; display: flex; gap: .35rem }
+.campus .stage .lens button { background: var(--glass); border-color: var(--rule); padding: .2rem .6rem; font-size: .8125rem; min-width: 2rem }
+.campus .stage .lens button:hover { border-color: var(--edge) }
+
+/* the plan */
+.campus .stage .plan { position: absolute; right: .75rem; bottom: .75rem; width: 10.5rem; aspect-ratio: 104 / 80; background: var(--glass); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden }
+.campus .stage .plan svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.campus .stage .plan rect, .campus .stage .plan circle { fill: var(--raised); stroke: var(--edge); stroke-width: .5 }
+.campus .stage .plan .ways rect { stroke: none }
+.campus .stage .plan .tree { fill: var(--sage); stroke: none; opacity: .4 }
+.campus .stage .plan .water { fill: var(--blue); stroke: none; opacity: .45 }
+.campus .stage .plan[data-now="house"] [data-at="house"] rect, .campus .stage .plan[data-now="library"] [data-at="library"] rect, .campus .stage .plan[data-now="great"] [data-at="great"] rect, .campus .stage .plan[data-now="campus"] [data-at="campus"] circle:first-child {
+  fill: var(--blue); fill-opacity: .4; stroke: var(--blue); stroke-width: 2 }
+.campus .stage .plan button { position: absolute; transform: translate(-50%, -50%); border: 0; background: none; min-height: 24px; padding: .1rem .3rem; border-radius: 4px; font: 400 .6875rem/1.2 var(--text); white-space: nowrap }
+.campus .stage .plan button:hover { background: var(--raised); color: var(--ink) }
+.campus .stage .plan button[aria-current] { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--blue); text-decoration-thickness: 2px }
+.campus .stage .plan [data-at="great"] { left: 34%; top: 25% }
+.campus .stage .plan [data-at="library"] { left: 80%; top: 25% }
+.campus .stage .plan [data-at="house"] { left: 13%; top: 88% }
+.campus .stage .plan [data-at="campus"] { left: 36%; top: 88% }
+
+.campus aside { display: flex; flex-direction: column; min-height: 0; gap: .75rem }
+.campus .detail { display: grid; gap: .5rem; justify-items: start; min-height: 11rem; align-content: start }
+.campus .detail h2 { font: 400 1.375rem/1.25 var(--display); margin: 0; overflow-wrap: anywhere }
+.campus .detail p { max-height: 8.5rem; overflow: auto }
+.campus .agents { border-left: 5px solid var(--sage); background: var(--glass); padding: .6rem .75rem; font-size: var(--t-s); display: grid; gap: .3rem; max-height: 10.5rem; overflow: auto }
+.campus .agents[hidden] { display: none }
+.campus .agents div { display: grid; gap: .3rem } .campus .agents p { margin: 0; overflow-wrap: anywhere }
+.campus .agents ol { margin: 0; padding: 0; list-style: none; color: var(--soft); display: grid; gap: .2rem; overflow-wrap: anywhere }
+.campus .rest { color: var(--soft); font-size: var(--t-s) } .campus .rest .link { overflow-wrap: anywhere }
+.campus .which { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem }
+.campus .which h3 { font: 600 .9375rem/1.4 var(--text); margin: 0; overflow-wrap: anywhere }
+.campus .list { flex: 1; min-height: 8rem; display: flex }
+.campus .rows { flex: 1; min-width: 0; overflow: auto; border-top: 1px solid var(--rule) }
+.campus .rows .book { display: flex; justify-content: space-between; gap: .75rem; padding: .35rem .6rem; border-left: 5px solid var(--c); margin: 3px 0; cursor: pointer }
+.campus .rows .plate { writing-mode: horizontal-tb; background: none; color: inherit; font: inherit; padding: 0; max-height: none }
+.campus .rows .ref { color: var(--soft); font-size: .875rem; white-space: nowrap }
+.campus .rows .book:hover { background: var(--glass) }
+.campus .rows .book[aria-selected="true"] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--edge) }
+
+@media (max-width: 1000px) {
+  .campus .split { grid-template-columns: minmax(0, 1fr) }
+  .page.campus { height: auto }
+  .campus .stage { height: 27rem }
+  .campus .detail { min-height: 0 }
+  .campus .rows { max-height: 20rem }
+}

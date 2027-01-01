@@ -1,0 +1,99 @@
+/* Explorar: the list, the slip of the record that was chosen, and versions side by side. Owner: explore. */
+.explore .bar { align-items: center }
+.explore .bar h1 { overflow-wrap: anywhere; min-width: 0 }
+.explore .sift { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem }
+.explore .sift label { display: flex; align-items: center; gap: .5rem; color: var(--soft); font-size: var(--t-s, .875rem) }
+.explore .sift select { color: var(--ink); max-width: 16rem }
+.explore .split { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.5rem; align-items: start }
+.explore .found { display: grid; gap: .4rem; min-width: 0 }
+.explore .told strong { font-weight: 600 }
+
+.explore .results { margin-top: .6rem; border-bottom: 1px solid var(--rule); outline-offset: 4px }
+.explore .results li { display: grid; grid-template-columns: 4px minmax(0, 1fr) 8.5rem 5.5rem; column-gap: 1.1rem; align-items: baseline; padding: .7rem .75rem .7rem 0; border-top: 1px solid var(--rule); cursor: pointer; scroll-margin: 1rem }
+.explore .results .swatch { align-self: stretch; width: 4px; height: auto; border-radius: 1px }
+.explore .results .name { font: 400 1.125rem/1.35 var(--heading, var(--display)); overflow-wrap: anywhere }
+.explore .results p { color: var(--soft); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere }
+.explore .results :is(.where, .ref) { color: var(--soft); font-size: var(--t-s, .875rem); overflow-wrap: anywhere }
+.explore .results .where span { display: block } .explore .results .kind { color: var(--ink) }
+.explore .results .ref { font-variant-numeric: tabular-nums }
+.explore .results .tail { display: block; color: var(--soft) }
+.explore .results:focus-visible:has([aria-selected="true"]) { outline: none }
+.explore .results:focus-visible li[aria-selected="true"] { outline: 2px solid var(--blue); outline-offset: -2px }
+.explore .results + .quiet { margin-top: .6rem }
+.explore .results .mark { grid-column: 2; font-size: var(--t-xs, .8125rem); color: var(--sage) }
+.explore .results .mark:empty { display: none }
+.explore .results li:hover { background: var(--glass) }
+.explore .results li[aria-selected="true"] { background: var(--raised) }
+.explore .results li[aria-selected="true"] .swatch { box-shadow: 4px 0 0 var(--c) }
+.explore .results li[aria-selected="true"] :is(p, .where, .ref) { color: var(--ink) }
+.explore .more { display: grid; gap: .6rem; justify-items: start; margin-top: .6rem }
+.explore .more:empty { display: none }
+.explore .try { display: grid; gap: .5rem }
+.explore .dots { list-style: disc; padding-left: 1.1rem }
+
+.explore aside { position: sticky; top: 1.25rem; display: grid; gap: 1.5rem }
+.explore .about { display: grid; gap: .9rem }
+.explore .about h2 { margin: 0 }
+.explore .about .plain li { justify-content: flex-start; align-items: baseline; gap: .7rem; padding: .3rem 0 }
+.explore .about .plain b { margin-left: auto; font-variant-numeric: tabular-nums }
+.explore .gaps { color: var(--soft) }
+.explore .keys { border-top: 1px solid var(--rule); padding-top: .9rem }
+.explore .keys b { font-weight: 600; color: var(--ink) }
+
+/* The slip: a card of the catalogue, of paper in both themes, with the colour of its collection along its edge. */
+.explore .slip, .card aside { background: var(--paper); color: var(--ink); border-radius: 3px; border-left: 10px solid var(--c); padding: 1.25rem 1.35rem 1.35rem; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ink) 14%, transparent), 0 1px 0 var(--edge); 
+  --rule: color-mix(in srgb, var(--paper) 84%, var(--ink)); --edge: color-mix(in srgb, var(--paper) 45%, var(--ink)); --raised: color-mix(in srgb, var(--paper) 91%, var(--ink)); --bg: color-mix(in srgb, var(--paper) 50%, var(--glass)) }
+.explore .slip { display: grid; gap: .9rem }
+.explore .slip h2 { font: 400 1.5rem/1.2 var(--display); margin: 0; overflow-wrap: anywhere }
+.explore .slip h2 + .quiet { margin-top: -.6rem }
+.explore .slip .says { overflow-wrap: anywhere }
+.explore .slip .rest { display: grid; gap: .7rem; border-top: 1px solid var(--rule); padding-top: .9rem; min-height: 6.5rem; align-content: start }
+.explore .slip .facts { gap: .25rem 1rem }
+.explore .slip dd { overflow-wrap: anywhere }
+.explore .warn { color: var(--amber); margin: 0 }
+.explore .slip .deeds { display: flex; flex-wrap: wrap; gap: .6rem }
+
+.explore .tray { display: grid; gap: .6rem; justify-items: start; border-top: 1px solid var(--rule); padding-top: 1rem }
+.explore .tray:empty { display: none }
+.explore .tray h2 { margin: 0 }
+.explore .tray ul { justify-self: stretch }
+.explore .tray li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0 }
+.explore .tray li { align-items: baseline; overflow-wrap: anywhere }
+
+.explore .crumb { margin-bottom: 1rem }
+.explore .lead { max-width: 60rem; margin-bottom: 1.5rem }
+.explore .notice + .lead { margin-top: 1rem }
+.explore .versus { margin-bottom: 2rem }
+.explore .versus table { max-width: none; table-layout: fixed; min-width: 44rem }
+.explore .versus th, .explore .versus td { vertical-align: top; padding: .7rem 1.25rem .7rem .75rem; overflow-wrap: anywhere }
+.explore .versus thead :is(th, td) { border-bottom: 0 }
+.explore .versus thead td, .explore .versus tbody th { width: 11.5rem }
+.explore .versus thead th { position: relative; font-size: inherit; padding-top: 1.1rem; padding-bottom: 1rem }
+.explore .versus thead th::before { content: ""; position: absolute; left: 0; right: 1rem; top: 0; height: 6px; background: var(--c); border-radius: 1px }
+.explore .versus thead .link { font: 400 1.25rem/1.25 var(--display); color: var(--ink) }
+.explore .versus thead .less { font: inherit; font-size: var(--t-s, .875rem); color: var(--blue); margin-top: .4rem }
+.explore .versus thead span { display: block; margin-top: .2rem }
+.explore .versus tbody th { color: var(--ink); font-size: inherit; font-weight: 600; padding-left: 0 }
+.explore .versus .word { display: block; font-weight: 400; font-size: var(--t-xs, .8125rem); color: var(--soft) }
+.explore .versus .differs td { background: var(--glass) }
+.explore .versus .differs .word { color: var(--plum); font-weight: 600 }
+.explore .steps { display: grid; gap: 1rem; margin-bottom: 1.25rem; max-width: 52rem }
+.explore .steps li { display: grid; gap: .15rem; overflow-wrap: anywhere }
+
+@media (max-width: 1000px) {
+  .explore .split { grid-template-columns: minmax(0, 1fr); gap: 1.25rem }
+  .explore .results li { grid-template-columns: 4px minmax(0, 1fr) auto; scroll-margin-bottom: 11rem }
+  /* The collection goes below the version, never away: two of the same name and version are told apart by it. */
+  .explore .results li > .what { grid-row: 1 / span 2 } .explore .results .swatch { grid-row: 1 / span 2 }
+  .explore .results :is(.where, .ref) { grid-column: 3; text-align: right; max-width: 11rem }
+  .explore .results .ref { grid-row: 1 } .explore .results .where { grid-row: 2 }
+  /* What was chosen stays at the bottom of the window, with what is needed to open it or to use it. */
+  .explore aside { position: static; gap: .75rem }
+  .explore aside:has(.slip) { position: sticky; bottom: 0; margin: 0 -1.1rem -1.1rem; padding: .75rem 1.1rem; background: var(--bg); border-top: 1px solid var(--rule) }
+  .explore .slip { padding: .7rem 1rem .8rem; gap: .5rem }
+  .explore .slip h2 { font-size: 1.1875rem }
+  .explore .slip h2 + .quiet { margin-top: -.4rem }
+  .explore .slip :is(.says, .rest) { display: none }
+  .explore aside:has(.slip) .tray { grid-template-columns: minmax(0, 1fr) auto; align-items: center; border: 0; padding: 0 }
+  .explore aside:has(.slip) .tray :is(h2, ul) { display: none }
+}
